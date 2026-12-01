@@ -41,7 +41,7 @@ The portfolio lives in the same repository as these docs:
 | Portfolio site | <span class="status todo">Single-page draft; multi-page version planned</span> |
 | Tests in the plan | <span class="status planned">Planned</span>. No results recorded yet except where marked completed. |
 | Peer feedback | <span class="status todo">None recorded yet</span> |
-| Published on GitHub Pages | <span class="status todo">Not yet</span> |
+| Published on GitHub Pages | <span class="status done">Live</span> at [typical728.github.io/is117-career-portfolio](https://typical728.github.io/is117-career-portfolio/) |
 
 ## How labels work
 

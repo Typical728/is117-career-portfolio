@@ -215,7 +215,7 @@ Record each piece of classmate feedback here. Link the GitHub issue, commit and 
 | T-shirt repository | [github.com/Typical728/is117-brand-studio-avyay](https://github.com/Typical728/is117-brand-studio-avyay) | <span class="status done">Verified</span> |
 | Group business repository | <span class="status todo">To fill in</span> | |
 | Portfolio repository | [github.com/Typical728/is117-career-portfolio](https://github.com/Typical728/is117-career-portfolio) | <span class="status done">Verified</span> |
-| Portfolio site (this repository) | <span class="status todo">To fill in</span> after GitHub Pages is enabled | |
+| Portfolio site (this repository) | [typical728.github.io/is117-career-portfolio](https://typical728.github.io/is117-career-portfolio/) | <span class="status done">Verified</span> |
 | Existing personal website | [avyayk.us](https://avyayk.us) | <span class="status done">Verified</span> |
 | T-shirt deployed site | <span class="status todo">Not published yet</span> | |
 | Group business deployed site | <span class="status todo">To fill in</span> if available | |
