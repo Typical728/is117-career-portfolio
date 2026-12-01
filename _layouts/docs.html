@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page.title }} · IS117 Career Portfolio Docs</title>
+    <meta name="description" content="{{ page.description | default: site.description }}" />
+    <link rel="stylesheet" href="assets/docs.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">IS117 Portfolio <span>Docs</span></a>
+        <a class="topbar-link" href="../">View portfolio</a>
+      </div>
+    </header>
+
+    <div class="shell">
+      {% capture navlinks %}
+            <ul class="nav-pages">
+              <li><a href="index.html"{% if page.url == "/docs/" or page.url == "/docs/index.html" %} aria-current="page"{% endif %}>Overview</a></li>
+              <li><a href="plan.html"{% if page.url == "/docs/plan.html" %} aria-current="page"{% endif %}>Portfolio Plan</a></li>
+            </ul>
+            {% if page.sections %}
+            <p class="nav-label">On this page</p>
+            <ul class="nav-sections">
+              {% for s in page.sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+      {% endcapture %}
+      <aside class="sidebar">
+        <details class="menu">
+          <summary>Contents</summary>
+          <nav aria-label="Documentation">{{ navlinks }}</nav>
+        </details>
+        <nav class="side-nav" aria-label="Documentation">{{ navlinks }}</nav>
+      </aside>
+
+      <main id="content" class="content">
+        {{ content }}
+        <footer class="page-footer">
+          <p>Avyay Kaushik · IS117, NJIT · <a href="../">Portfolio</a></p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

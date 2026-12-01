@@ -1,0 +1,19 @@
+title: Avyay Kaushik — IS117 Career Portfolio
+description: Documentation and Portfolio Plan for the IS117 Career Portfolio project.
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope:
+      path: "docs"
+    values:
+      layout: docs
+exclude:
+  - README.md
+  - private/

@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avyay Kaushik — Portfolio</title>
+    <meta
+      name="description"
+      content="Avyay Kaushik: iOS developer and Enterprise AI student at NJIT, working toward product design. Case studies showing research, design decisions and testing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --ink: #1b1a17;
+        --muted: #5d5a52;
+        --line: #e2ded4;
+        --accent: #3b4fd8;
+        --accent-soft: #e8ebfc;
+        --todo: #a15c00;
+        --todo-soft: #fdf1df;
+        --radius: 14px;
+        --max: 1080px;
+        --serif: "Fraunces", Georgia, serif;
+        --sans: "Inter", system-ui, -apple-system, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #121214;
+          --surface: #1b1b1f;
+          --ink: #eceae4;
+          --muted: #a19e96;
+          --line: #2e2e34;
+          --accent: #8b99ff;
+          --accent-soft: #23264a;
+          --todo: #f0b35a;
+          --todo-soft: #33270f;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #121214;
+        --surface: #1b1b1f;
+        --ink: #eceae4;
+        --muted: #a19e96;
+        --line: #2e2e34;
+        --accent: #8b99ff;
+        --accent-soft: #23264a;
+        --todo: #f0b35a;
+        --todo-soft: #33270f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--accent);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 16px;
+        top: 16px;
+        background: var(--surface);
+        padding: 8px 12px;
+        z-index: 10;
+      }
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      @media (min-width: 720px) {
+        .wrap {
+          padding: 0 32px;
+        }
+      }
+
+      /* Header */
+      header.site {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header.site .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 60px;
+      }
+      .mark {
+        font: 650 20px/1 var(--serif);
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+      nav ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 15px;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: var(--ink);
+      }
+      @media (max-width: 600px) {
+        nav li.optional {
+          display: none;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        padding-top: 72px;
+        padding-bottom: 56px;
+      }
+      .eyebrow {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 16px;
+      }
+      h1 {
+        font: 500 clamp(36px, 6vw, 64px) / 1.05 var(--serif);
+        letter-spacing: -0.02em;
+        margin: 0 0 24px;
+        max-width: 16ch;
+      }
+      .lede {
+        font-size: clamp(18px, 2vw, 21px);
+        color: var(--muted);
+        max-width: 60ch;
+        margin: 0 0 32px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+      }
+      .btn.primary {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-top: 56px;
+      }
+      .facts div {
+        background: var(--surface);
+        padding: 20px;
+      }
+      .facts strong {
+        display: block;
+        font: 650 26px/1.1 var(--serif);
+        margin-bottom: 4px;
+      }
+      .facts span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Sections */
+      section {
+        padding: 64px 0;
+        border-top: 1px solid var(--line);
+      }
+      h2 {
+        font: 500 clamp(28px, 4vw, 40px) / 1.1 var(--serif);
+        letter-spacing: -0.015em;
+        margin: 0 0 12px;
+      }
+      .section-intro {
+        color: var(--muted);
+        max-width: 62ch;
+        margin: 0 0 40px;
+      }
+      h3 {
+        font: 600 22px/1.25 var(--sans);
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      h4 {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+
+      /* Direction */
+      .two-col {
+        display: grid;
+        gap: 32px;
+      }
+      @media (min-width: 820px) {
+        .two-col {
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+        }
+      }
+      .two-col p {
+        margin: 0 0 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .card ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .card li + li {
+        margin-top: 8px;
+      }
+
+      /* Case studies */
+      .case {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .case + .case {
+        margin-top: 32px;
+      }
+      .case-head {
+        padding: 28px 24px 0;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tags li {
+        font-size: 13px;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .case-meta {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0;
+      }
+      .case-body {
+        display: grid;
+        gap: 24px;
+        padding: 24px;
+      }
+      @media (min-width: 820px) {
+        .case-body {
+          grid-template-columns: 1.15fr 1fr;
+          gap: 40px;
+        }
+      }
+      .steps {
+        display: grid;
+        gap: 20px;
+      }
+      .steps p,
+      .steps ul {
+        margin: 0;
+      }
+      .steps ul {
+        padding-left: 20px;
+      }
+      .shot {
+        min-height: 220px;
+        border: 2px dashed var(--line);
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .todo {
+        display: inline-block;
+        background: var(--todo-soft);
+        color: var(--todo);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 6px;
+      }
+      .side {
+        display: grid;
+        gap: 20px;
+        align-content: start;
+      }
+
+      .apps {
+        border-top: 1px solid var(--line);
+        padding: 24px;
+      }
+      .apps ul {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 16px 32px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .apps a {
+        font-weight: 600;
+      }
+      .apps span {
+        display: block;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* Smaller work grid */
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .grid .card p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* Skills */
+      .skills {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .skills p {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      /* Awards */
+      .awards {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .awards li {
+        display: grid;
+        gap: 4px 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (min-width: 720px) {
+        .awards li {
+          grid-template-columns: 1fr auto;
+        }
+      }
+      .awards span {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      footer {
+        padding: 64px 0 48px;
+        border-top: 1px solid var(--line);
+      }
+      footer .note {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site">
+      <div class="wrap">
+        <a class="mark" href="#top">Avyay Kaushik</a>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li class="optional"><a href="#direction">Direction</a></li>
+            <li class="optional"><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap hero" id="top">
+        <p class="eyebrow">iOS developer · Enterprise AI student at NJIT</p>
+        <h1>I build apps, then work out how to make them easier to use.</h1>
+        <p class="lede">
+          I published my first educational app to the Apple App Store at nine. Since then I've
+          shipped iOS apps, programmed competition robots and built a nonprofit's website. I'm now
+          working toward product design, where the interface decisions matter as much as the code
+          behind them.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See case studies</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+
+        <div class="facts">
+          <div><strong>8 apps</strong><span>Published on the App Store, first in 2017</span></div>
+          <div><strong>3×</strong><span>Congressional App Challenge honoree</span></div>
+          <div><strong>2018–26</strong><span>Lead programmer, FTC &amp; FLL robotics</span></div>
+          <div><strong>B.S.</strong><span>Enterprise AI, NJIT (in progress)</span></div>
+        </div>
+      </div>
+
+      <section id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">How I approached each project</h2>
+          <p class="section-intro">
+            Each project lists its purpose, the decisions I made and how I checked them. Where I
+            haven't recorded test results yet, the page says so instead of guessing.
+          </p>
+
+          <article class="case" aria-labelledby="speedmath-title">
+            <div class="case-head">
+              <h3 id="speedmath-title">SpeedMath — mental arithmetic trainer</h3>
+              <p class="case-meta">Personal project · iOS (SwiftUI) and Android (Jetpack Compose)</p>
+              <ul class="tags">
+                <li>Swift</li>
+                <li>SwiftUI</li>
+                <li>Kotlin</li>
+                <li>Compose</li>
+                <li>Cross-platform design</li>
+              </ul>
+            </div>
+            <div class="case-body">
+              <div class="steps">
+                <div>
+                  <h4>Purpose</h4>
+                  <p>
+                    A timed drill app for practicing addition, subtraction, multiplication and
+                    division. Players pick operations and a difficulty, answer against the clock,
+                    then review their results.
+                  </p>
+                </div>
+                <div>
+                  <h4>Design decisions</h4>
+                  <ul>
+                    <li>
+                      Three screens only: Setup, Game and Results. One clear job per screen keeps
+                      attention on the arithmetic.
+                    </li>
+                    <li>
+                      Difficulty sets the number range: 1–10 for easy, up to 25 for medium and up
+                      to 99 for hard.
+                    </li>
+                    <li>
+                      One shared palette (near-black background, violet accent) on both platforms,
+                      so the Android version feels like the same product.
+                    </li>
+                    <li>
+                      The Android screens map one-to-one to the iOS screens, which made the port
+                      easier to reason about and keep consistent.
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Engineering</h4>
+                  <p>
+                    All game state and timer logic sit in one model per platform: an
+                    <code>ObservableObject</code> on iOS, a <code>ViewModel</code> with
+                    <code>StateFlow</code> on Android. No third-party libraries.
+                  </p>
+                </div>
+              </div>
+              <div class="side">
+                <div class="shot" role="img" aria-label="Screenshot placeholder">
+                  Screenshots of Setup, Game and Results screens to add
+                </div>
+                <div>
+                  <h4>Testing</h4>
+                  <p><span class="todo">Not yet recorded</span></p>
+                  <p class="case-meta" style="margin-top: 8px">
+                    Next: have a few people try one round and note where they hesitate.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" aria-labelledby="apps-title">
+            <div class="case-head">
+              <h3 id="apps-title">Educational apps on the App Store</h3>
+              <p class="case-meta">Independent developer · Apple App Store · 2017–present</p>
+              <ul class="tags">
+                <li>iOS</li>
+                <li>Xcode</li>
+                <li>Learning design</li>
+              </ul>
+            </div>
+            <div class="case-body">
+              <div class="steps">
+                <div>
+                  <h4>Purpose</h4>
+                  <p>
+                    Apps that help kids learn math, geography, science and music. My first app,
+                    which taught the alphabet, went live in August 2017 when I was nine. Eight apps
+                    are on the App Store today.
+                  </p>
+                </div>
+                <div>
+                  <h4>Timeline</h4>
+                  <ul>
+                    <li>2017: first app published; presented it to the Robbinsville Board of Education in October.</li>
+                    <li>2017–2019: covered by Robbinsville Advance, Our Robbinsville and TapInto.</li>
+                    <li>
+                      115th–117th Congress: Congressional App Challenge recognition for apps about
+                      recycling, arithmetic and geography.
+                    </li>
+                    <li>Recognized by the New Jersey General Assembly.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Design decisions</h4>
+                  <p><span class="todo">To document</span></p>
+                </div>
+              </div>
+              <div class="side">
+                <div class="shot" role="img" aria-label="Screenshot placeholder">
+                  One screen from Art of Math or All the Flags to add
+                </div>
+                <div>
+                  <h4>Testing</h4>
+                  <p><span class="todo">Not yet recorded</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="apps">
+              <h4>Published apps</h4>
+              <ul>
+                <li>
+                  <a href="https://apps.apple.com/app/id1419311585">Art of Math</a>
+                  <span>Times tables, order of operations, fractions, ratios, percentages, LCM and GCD</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id1474707920">All of US</a>
+                  <span>Facts about every U.S. state</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id1529023118">Am in Space</a>
+                  <span>Facts about Earth and space</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id1582744832">All the Flags</a>
+                  <span>Flags and capitals of countries around the world</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id1602872207">Acoustic Xylo</a>
+                  <span>Learn the xylophone and sheet music</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id6448860167">Playtern</a>
+                  <span>Builds focus and mathematical thinking</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id1662395523">All-in-One Dice</a>
+                  <span>A multipurpose dice app</span>
+                </li>
+                <li>
+                  <a href="https://apps.apple.com/app/id1668933625">Time Machine FTC</a>
+                  <span>Free FTC match timer, with dice for practicing autonomous mode</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case" aria-labelledby="robotics-title">
+            <div class="case-head">
+              <h3 id="robotics-title">Competition robotics software</h3>
+              <p class="case-meta">Lead Programmer &amp; Technical Architect · FTC &amp; FLL · 2018–2026</p>
+              <ul class="tags">
+                <li>Java</li>
+                <li>FTC SDK</li>
+                <li>Path following</li>
+                <li>Team leadership</li>
+              </ul>
+            </div>
+            <div class="case-body">
+              <div class="steps">
+                <div>
+                  <h4>Role</h4>
+                  <p>
+                    Founded a community robotics team of 15 members and led programming. The
+                    current FTC code is organized into hardware subsystems (intake, flywheel,
+                    indexer) with separate teleop and autonomous op modes.
+                  </p>
+                </div>
+                <div>
+                  <h4>Results</h4>
+                  <ul>
+                    <li>FTC team REAPR: New Jersey state championship qualifier, 2023–24.</li>
+                    <li>
+                      FLL team Orion: 2019 Championship, 2020 Robot Design Award, 2022 Engineering
+                      Excellence Award.
+                    </li>
+                    <li>
+                      Built a supply-chain app for the 2021 Innovation Project, which contributed to
+                      the team's Innovation and Robot Performance awards.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="side">
+                <div class="shot" role="img" aria-label="Photo placeholder">
+                  Robot photo or autonomous path diagram to add
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <h3 style="margin: 56px 0 20px">Other work</h3>
+          <div class="grid">
+            <div class="card">
+              <h3>Be Kind Joy of Giving website</h3>
+              <p>
+                Volunteer, 2021. Designed, built and published the nonprofit's website. The
+                organization recognized me for the contribution.
+              </p>
+            </div>
+            <div class="card">
+              <h3>IS117 Brand Studio</h3>
+              <p>
+                In progress at NJIT. Developing a brand for a plain white T-shirt: audience
+                hypotheses, two compared visual directions, an SVG logo, and a tested storefront.
+              </p>
+            </div>
+            <div class="card">
+              <h3>STEP For A Better World LEO Club</h3>
+              <p>
+                Social media manager, 2022–2024. Ran content strategy and helped organize a 4,300+
+                book drive and two meal-packing events that produced 100,000+ and 150,000+ meals for local food pantries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="direction" aria-labelledby="direction-title">
+        <div class="wrap two-col">
+          <div>
+            <p class="eyebrow">Where I'm heading</p>
+            <h2 id="direction-title">Product design, with an engineer's toolkit</h2>
+            <p>
+              I compared product design and software engineering. Both appeal to me, but product
+              design pulls slightly ahead because it combines creativity, technology and
+              problem-solving. Engineers build and maintain features; designers decide how people
+              will use them.
+            </p>
+            <p>
+              My coursework supports both paths. HTML and CSS show me how pages are structured and
+              styled. Git and GitHub are how I track changes and collaborate.
+            </p>
+          </div>
+          <div class="card">
+            <h4>What I'm working on next</h4>
+            <ul>
+              <li>
+                <strong>Design tools and usability testing.</strong> More practice with Figma and
+                with running real tests on people.
+              </li>
+              <li>
+                <strong>JavaScript.</strong> Building more interactive web pages.
+              </li>
+              <li>
+                <strong>This page.</strong> Adding screenshots and recorded test results to each
+                case study.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <p class="eyebrow">Toolkit</p>
+          <h2 id="skills-title">Skills</h2>
+          <div class="skills" style="margin-top: 32px">
+            <div class="card">
+              <h4>Programming</h4>
+              <p>Swift, Python, Java, HTML/CSS/JavaScript, Bash</p>
+            </div>
+            <div class="card">
+              <h4>AI &amp; automation</h4>
+              <p>Copilot Studio, Power Automate, Claude and Claude Code, agentic workflows</p>
+            </div>
+            <div class="card">
+              <h4>Tools</h4>
+              <p>Xcode, Android Studio, Power Apps, Microsoft 365, Git, GitHub, VS Code</p>
+            </div>
+            <div class="card">
+              <h4>Studying now</h4>
+              <p>Enterprise applications, SQL, analytics, RPA, web development, cybersecurity</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="awards-title">
+        <div class="wrap">
+          <p class="eyebrow">Recognition</p>
+          <h2 id="awards-title">Awards</h2>
+          <ul class="awards" style="margin-top: 24px">
+            <li>Congressional App Challenge <span>115th, 116th &amp; 117th Congress</span></li>
+            <li>Melvin Jones Fellowship Award <span>2025 · humanitarian fundraising</span></li>
+            <li>
+              New Jersey State Legislature &amp; General Assembly recognition
+              <span>App development and community service</span>
+            </li>
+            <li>FTC State Championship Qualifier <span>2024 · Team REAPR</span></li>
+            <li>
+              FLL Championship, Robot Design, Engineering Excellence &amp; Innovation awards
+              <span>2019–2022 · Team Orion</span>
+            </li>
+            <li>Anthropic AI Fluency: Framework and Foundations <span>Certification</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk</h2>
+        <p class="section-intro">
+          I'm looking for hands-on roles in product design, app development, or enterprise AI.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:ak3637@njit.edu">ak3637@njit.edu</a>
+          <a class="btn" href="https://linkedin.com/in/avyay-kaushik-819609389/">LinkedIn</a>
+        </div>
+        <p class="note">Princeton Junction, NJ</p>
+      </div>
+    </footer>
+  </body>
+</html>
