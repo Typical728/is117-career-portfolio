@@ -87,8 +87,8 @@ The résumé draft uses only information already in my repository (my existing p
 
 | Link | Where it goes | Checked |
 | --- | --- | --- |
-| GitHub | [github.com/Typical728](https://github.com/Typical728) | Link target matches in both versions (automated) |
-| LinkedIn | [linkedin.com/in/avyay-kaushik-819609389](https://www.linkedin.com/in/avyay-kaushik-819609389/) | Link target matches in both versions (automated). Whether the profile opens is checked below. |
+| GitHub | [github.com/Typical728](https://github.com/Typical728) | Link target matches in both versions; opens on the live site check |
+| LinkedIn | [linkedin.com/in/avyay-kaushik-819609389](https://www.linkedin.com/in/avyay-kaushik-819609389/) | Link target matches in both versions (automated). The profile itself is behind LinkedIn's sign-in wall and still needs checking by me. |
 | T-shirt store repository | [github.com/Typical728/is117-brand-studio-avyay](https://github.com/Typical728/is117-brand-studio-avyay) | Automated |
 | Portfolio repository | [github.com/Typical728/is117-career-portfolio](https://github.com/Typical728/is117-career-portfolio) | Automated |
 | Group business repository | <span class="status todo">To fill in</span> | Placeholder shown in both versions |
@@ -142,7 +142,18 @@ Run with `npm test` (Playwright, Chromium) on 2 December 2026 by Claude Code: **
 
 ### Live site checks
 
-<span class="status planned">Not Tested</span> until this page is published. Results will be added here after the live URLs are checked.
+Run on 2 December 2026 by Claude Code after the build was merged ([pull request #1](https://github.com/Typical728/is117-career-portfolio/pull/1)) and GitHub Pages finished deploying.
+
+| Check | Result |
+| --- | --- |
+| The automated test suite run against the live site (`LIVE_BASE=https://typical728.github.io/is117-career-portfolio npm test`), including every checklist task above | <span class="status done">Pass</span>: 28 of 28 passed (the 2 file checks run locally either way) |
+| Live pages, stylesheets and screenshots return 200: `/ab/`, all five Version A pages, `/ab/b/`, `a.css`, `b.css`, images, `docs/`, `docs/plan.html`, `docs/build-ab.html`, and the original root page | <span class="status done">Pass</span> |
+| GitHub profile, portfolio repository and T-shirt store repository open | <span class="status done">Pass</span> (HTTP 200) |
+| T-shirt store live Version A, Version B, Build A/B docs and Store Plan open | <span class="status done">Pass</span> (HTTP 200) |
+| Personal website (avyayk.us) and App Store link open | <span class="status done">Pass</span> (HTTP 200) |
+| LinkedIn profile opens | <span class="status planned">Not Tested</span>: LinkedIn showed a sign-in wall to the test browser, so whether the profile itself loads could not be confirmed. I need to open it myself. |
+| Real phone | <span class="status planned">Not Tested</span> |
+| Keyboard by hand | <span class="status planned">Not Tested</span> |
 
 ## Classmate feedback
 
@@ -178,7 +189,7 @@ Final choice: <span class="status todo">To fill in after classmate testing</span
 
 ## GitHub issues and revisions
 
-There are no GitHub issues in this repository yet, so none are listed. Revisions made during this build (from automated test failures, not from reviewers):
+There are no GitHub issues in this repository (checked 2 December 2026), so none are listed. The build was published through [pull request #1](https://github.com/Typical728/is117-career-portfolio/pull/1). Revisions made during this build (from automated test failures, not from reviewers):
 
 - Version B's "AK" logo link had a hidden label that didn't match its visible text (an axe accessibility error). It now uses visually hidden text instead.
 
@@ -187,6 +198,7 @@ There are no GitHub issues in this repository yet, so none are listed. Revisions
 - Fill in the group business website case study once the group's site and repository exist.
 - Add my expected graduation date and how I reviewed the AI output.
 - Run the classmate A/B test and record the real results above.
+- Open my LinkedIn link while signed in and confirm it shows my profile.
 - Test both versions on a real phone and by hand with a keyboard.
 - Make the final choice between A and B.
 - Write my career reflection in Canvas (it is not published here on purpose).
