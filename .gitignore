@@ -1,3 +1,6 @@
 .DS_Store
 private/
 _site/
+node_modules/
+test-results/
+playwright-report/

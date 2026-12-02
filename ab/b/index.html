@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avyay Kaushik · Portfolio B</title>
+    <meta name="description" content="Avyay Kaushik: Aspiring Product Designer · front-end web development. Portfolio Version B." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="b.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="logo" href="#top"><span aria-hidden="true">AK</span><span class="sr-only">Avyay Kaushik, back to top</span></a>
+      <nav class="pill-nav" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#resume">Résumé</a></li>
+          <li><a href="#process">My role</a></li>
+          <li><a href="#links">Links</a></li>
+        </ul>
+      </nav>
+      <a class="resume-pill" href="#resume">Résumé ↓</a>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <p class="hello">Hi, I'm Avyay Kaushik 👋</p>
+        <h1 id="hero-title"><span class="grad">I build apps,</span> then work out how to make them easier to use.</h1>
+        <p class="lede">I published my first educational app to the Apple App Store at nine. Since then I've shipped iOS apps, programmed competition robots and built a nonprofit's website. I'm now working toward product design, where the interface decisions matter as much as the code behind them.</p>
+        <div class="goal-card"><p class="goal-label">Career goal</p><p>Product Designer with an interest in front-end web development. I'm looking for hands-on roles in product design, app development, or enterprise AI.</p></div>
+        <ul class="hero-links">
+          <li><a class="blob blob-pink" href="#resume">Résumé</a></li>
+          <li><a class="blob blob-blue" href="https://www.linkedin.com/in/avyay-kaushik-819609389/">LinkedIn</a></li>
+          <li><a class="blob blob-yellow" href="https://github.com/Typical728">GitHub</a></li>
+        </ul>
+      </section>
+
+      <section class="band" id="work" aria-labelledby="work-title">
+        <h2 id="work-title" class="big">Featured work</h2>
+        <div class="work-grid">
+          <article class="work-card work-violet">
+            <img src="../shared/img/tshirt-version-b.jpg" alt="Version B of the T-shirt store: black page with a huge yellow and white headline and an orange diagonal stripe" width="1280" height="800" />
+            <div class="work-body">
+              <p class="sticker sticker-live">Build A/B complete · brand decisions in progress</p>
+              <h3><a href="#tshirt-case">T-Shirt Store (IS117 Brand Studio)</a></h3>
+              <p>A demo T-shirt store built in two competing designs, a minimal store and a streetwear store, that share the same products, prices, cart, and checkout code.</p>
+              <p class="work-actions"><a href="#tshirt-case">Read the case study</a> <a href="#tshirt-contributions">My contributions</a></p>
+            </div>
+          </article>
+          <article class="work-card work-orange">
+            <div class="shot-missing" role="note">Screenshot to add</div>
+            <div class="work-body">
+              <p class="sticker">In Progress</p>
+              <h3><a href="#group-case">Group Business Website</a></h3>
+              <p>A website for a business, built with an IS117 project group. This case study is In Progress: details will be added as the group's work is published.</p>
+              <p class="work-actions"><a href="#group-case">Read the case study</a> <a href="#group-contributions">My contributions</a></p>
+            </div>
+          </article>
+        </div>
+        <h3 class="mini">Also built</h3>
+        <div class="other"><article class="other-card"><h4>SpeedMath</h4><p class="meta">Personal project · iOS (SwiftUI) and Android (Jetpack Compose)</p><p>A timed mental-arithmetic trainer with three screens (Setup, Game, Results) and one shared look across both platforms.</p></article><article class="other-card"><h4>Educational apps on the App Store</h4><p class="meta">Independent developer · 2017–present</p><p>Eight published apps that help kids learn math, geography, science, and music. My first app went live in 2017, when I was nine.</p><p><a href="https://apps.apple.com/app/id1419311585">Art of Math on the App Store</a></p></article><article class="other-card"><h4>Competition robotics software</h4><p class="meta">Lead Programmer &amp; Technical Architect · FTC &amp; FLL · 2018–2026</p><p>Founded a 15-member community robotics team and led programming. FTC team REAPR qualified for the New Jersey state championship in 2023–24.</p></article></div>
+      </section>
+
+      <section class="case case-violet" id="tshirt-case" aria-labelledby="tshirt-title">
+        <p class="case-kicker">Case study 01</p>
+        <h2 id="tshirt-title" class="big">T-Shirt Store (IS117 Brand Studio)</h2>
+        <p class="sticker sticker-live">Build A/B complete · brand decisions in progress</p>
+        <div class="case-body">
+<h3 id="tshirt-overview">Project description</h3>
+<p>An IS117 project that started from the Brand Studio starter storefront for one plain white T-shirt. I wrote a Store Plan first, then built two working versions of the store to compare with classmates.</p>
+<p>Both versions sell the same four shirts and use one shared catalog and checkout module. Shoppers can choose a shirt, size, and quantity, see a correct total, place a demo order, and find it again in order history after reloading. No payments are taken and no personal information is collected.</p>
+<h3 id="tshirt-audience">Target audience</h3>
+<p>Proposed: college students and young adults looking for affordable, comfortable, everyday T-shirts. This is a hypothesis; no shopper research has been done yet.</p>
+<h3 id="tshirt-design">Design choices</h3>
+<ul><li>Two directions compared on the same products: Version A (minimal: neutral colors, product pages, separate cart page) and Version B (streetwear: bold color and type, add to bag from the product card, slide-out bag).</li><li>Preliminary choice of Version A for simplicity, readability, and trust. The final choice waits for a classmate test.</li><li>Honest persuasion: clear prices, sizes, and totals, and no invented reviews, discounts, or product claims. Product images are labeled as illustrations.</li><li>Prices stored and added as integer cents, so totals never drift (2 × $24.99 + $28.00 = $77.98).</li><li>Specific error messages for a missing size and for zero, negative, decimal, or non-numeric quantities.</li></ul>
+<h3 id="tshirt-tech">Technologies used</h3>
+<ul class="chips"><li>HTML</li><li>CSS (grid and flexbox, no framework)</li><li>JavaScript modules</li><li>Browser localStorage</li><li>Node test runner</li><li>Playwright and axe accessibility checks</li><li>GitHub Actions and GitHub Pages</li></ul>
+<h3 id="tshirt-screens">Screenshots</h3>
+<div class="shots"><figure class="shot"><img src="../shared/img/tshirt-version-a.jpg" alt="Version A of the T-shirt store: a calm grid of four shirts on an off-white page with prices under each" width="1280" height="800" loading="lazy" /><figcaption>Version A (minimal) shop page</figcaption></figure><figure class="shot"><img src="../shared/img/tshirt-version-b.jpg" alt="Version B of the T-shirt store: black page with a huge yellow and white headline and an orange diagonal stripe" width="1280" height="800" loading="lazy" /><figcaption>Version B (streetwear) home page</figcaption></figure><figure class="shot"><img src="../shared/img/tshirt-version-b-bag.jpg" alt="Version B's slide-out bag showing 2 gray T-shirts in size M and a total of $49.98" width="1280" height="800" loading="lazy" /><figcaption>Version B slide-out bag with the cart total</figcaption></figure><figure class="shot"><img src="../shared/img/tshirt-validation.jpg" alt="Version A product page with the quantity set to -1 and the error message: Quantity can't be negative. Enter 1 or more." width="1280" height="800" loading="lazy" /><figcaption>Validation message for a negative quantity</figcaption></figure></div>
+<h3 id="tshirt-contributions">What I personally built</h3>
+<ul><li>Proposed the target shopper and the brand promise.</li><li>Set the requirements for both store versions, the demo checkout, validation rules, and testing in my assignment instructions.</li><li>Chose Version A as the preliminary design, to be confirmed by classmate testing.</li><li>Owned the GitHub repository and approved publishing each stage through pull requests #1–#3 and GitHub Pages.</li></ul>
+<p class="ai-note"><strong>AI assistance:</strong> The store code, automated tests, and documentation for the Plan and Build A/B stages were written by an AI coding agent (Claude Code) from my instructions. I am listing this so my own contribution isn't overstated.</p>
+<p><strong>How I reviewed it:</strong> <span class="todo"><strong>To fill in:</strong> Describe how you reviewed the AI-written code and what you changed</span></p>
+<h3 id="tshirt-status">Status</h3>
+<div class="status-cols"><div><p class="label-done">Complete</p><ul><li>Store Plan documentation</li><li>Version A and Version B stores, published</li><li>Demo checkout with saved order history</li><li>Automated tests (17 unit, 51 browser) and a live-site check (47 of 47 passed, 2 Dec 2026)</li></ul></div><div><p class="label-planned">Still planned</p><ul><li>Classmate A/B test and final version choice</li><li>Brand name, archetype, voice, and logo (Brand Studio decisions still marked “Not chosen yet”)</li><li>Real-phone and hands-on keyboard testing</li></ul></div></div>
+<h3 id="tshirt-links">Links</h3>
+<ul class="link-list"><li><a href="https://typical728.github.io/is117-brand-studio-avyay/ab/a/">Version A (live)</a></li><li><a href="https://typical728.github.io/is117-brand-studio-avyay/ab/b/">Version B (live)</a></li><li><a href="https://github.com/Typical728/is117-brand-studio-avyay">GitHub repository</a></li><li><a href="https://typical728.github.io/is117-brand-studio-avyay/docs/build-ab.html">Build A/B documentation</a></li><li><a href="https://typical728.github.io/is117-brand-studio-avyay/docs/plan.html">Store Plan</a></li></ul>
+        </div>
+      </section>
+
+      <section class="case case-orange" id="group-case" aria-labelledby="group-title">
+        <p class="case-kicker">Case study 02</p>
+        <h2 id="group-title" class="big">Group Business Website</h2>
+        <div class="case-body">
+<p class="in-progress-banner"><span class="badge-progress">In Progress</span> This group project is still being built. Details below are placeholders until the group's work is published; nothing has been filled in by guessing.</p>
+<h3 id="group-purpose">Project purpose</h3>
+<p><span class="todo"><strong>To fill in:</strong> What the business is, who the site is for, and what the site needs to do</span></p>
+<h3 id="group-team">Group responsibilities</h3>
+<p><span class="todo"><strong>To fill in:</strong> Group members and their roles (name people only with their permission)</span></p>
+<h3 id="group-contributions">My actual contributions</h3>
+<p><span class="todo"><strong>To fill in:</strong> The pages, features, or decisions you personally worked on, each backed by a commit or pull request</span></p>
+<h3 id="group-tech">Technologies used</h3>
+<p><span class="todo"><strong>To fill in:</strong> Technologies the group is using</span></p>
+<h3 id="group-screens">Screenshots</h3>
+<div class="shot-missing" role="note">Add a screenshot once the group site has a published page</div>
+<h3 id="group-progress">Current progress</h3>
+<p><span class="todo"><strong>To fill in:</strong> What is finished and what is still being built</span></p>
+<h3 id="group-links">Links</h3>
+<ul class="link-list"><li><span class="todo"><strong>GitHub repository:</strong> Add the group repository link</span></li><li><span class="todo"><strong>Current deployed version:</strong> Add the live link if one exists</span></li></ul>
+        </div>
+      </section>
+
+      <section class="band" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="big">Skills</h2>
+        <div class="skills"><div class="skill-group"><p class="skill-title">Programming</p><ul class="chips"><li>Swift</li><li>Python</li><li>Java</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bash</li></ul></div><div class="skill-group"><p class="skill-title">AI &amp; automation</p><ul class="chips"><li>Copilot Studio</li><li>Power Automate</li><li>Claude and Claude Code</li><li>Agentic workflows</li></ul></div><div class="skill-group"><p class="skill-title">Tools</p><ul class="chips"><li>Xcode</li><li>Android Studio</li><li>Power Apps</li><li>Microsoft 365</li><li>Git</li><li>GitHub</li><li>VS Code</li></ul></div><div class="skill-group"><p class="skill-title">Studying now</p><ul class="chips"><li>Enterprise applications</li><li>SQL</li><li>Analytics</li><li>RPA</li><li>Web development</li><li>Cybersecurity</li></ul></div></div>
+      </section>
+
+      <section class="band resume-band" id="resume" aria-labelledby="resume-title">
+        <h2 id="resume-title" class="big">Résumé</h2>
+        <div class="paper">
+<p class="resume-contact">Princeton Junction, NJ · <a href="mailto:ak3637@njit.edu">ak3637@njit.edu</a> · <a href="https://github.com/Typical728">GitHub</a> · <a href="https://www.linkedin.com/in/avyay-kaushik-819609389/">LinkedIn</a> · <a href="https://avyayk.us">Personal website</a></p>
+<h3>Summary</h3>
+<p>Enterprise AI student at NJIT working toward a Product Designer role, with an interest in front-end web development. Independent iOS developer since 2017.</p>
+<h3>Education</h3>
+<div class="resume-item"><p class="resume-title"><strong>New Jersey Institute of Technology (NJIT)</strong></p><p>B.S., Enterprise AI (in progress) · <span class="todo"><strong>To fill in:</strong> Expected graduation date</span></p><ul><li>Coursework includes IS117 web development, enterprise applications, SQL, analytics, RPA, and cybersecurity.</li></ul></div>
+<h3>Skills</h3>
+<dl class="resume-skills"><dt>Programming</dt><dd>Swift, Python, Java, HTML, CSS, JavaScript, Bash</dd><dt>AI &amp; automation</dt><dd>Copilot Studio, Power Automate, Claude and Claude Code, Agentic workflows</dd><dt>Tools</dt><dd>Xcode, Android Studio, Power Apps, Microsoft 365, Git, GitHub, VS Code</dd><dt>Studying now</dt><dd>Enterprise applications, SQL, Analytics, RPA, Web development, Cybersecurity</dd></dl>
+<h3>Projects</h3>
+<div class="resume-item"><p class="resume-title"><strong>T-Shirt Store, Build A/B (IS117)</strong> <span class="resume-dates">2026</span></p><p>Two published versions of a demo store with shared product data, integer-cent totals, validation, and saved demo orders. Code written with an AI coding agent from my requirements.</p></div><div class="resume-item"><p class="resume-title"><strong>Group Business Website (IS117)</strong> <span class="resume-dates">2026 · In Progress</span></p><p>Group project. My contributions: to be added.</p></div><div class="resume-item"><p class="resume-title"><strong>SpeedMath</strong> <span class="resume-dates">Personal project</span></p><p>Mental-arithmetic trainer for iOS (SwiftUI) and Android (Jetpack Compose).</p></div>
+<h3>Experience and leadership</h3>
+<div class="resume-item"><p class="resume-title"><strong>Independent iOS Developer</strong>, Apple App Store <span class="resume-dates">2017–present</span></p><p>Published eight educational apps for kids covering math, geography, science, and music.</p></div><div class="resume-item"><p class="resume-title"><strong>Lead Programmer &amp; Technical Architect</strong>, FTC &amp; FLL robotics teams <span class="resume-dates">2018–2026</span></p><p>Founded a 15-member community team and led its programming in Java.</p></div><div class="resume-item"><p class="resume-title"><strong>Volunteer Web Developer</strong>, Be Kind Joy of Giving <span class="resume-dates">2021</span></p><p>Designed, built, and published the nonprofit's website.</p></div><div class="resume-item"><p class="resume-title"><strong>Social Media Manager</strong>, STEP For A Better World LEO Club <span class="resume-dates">2022–2024</span></p><p>Ran content strategy; helped organize a 4,300+ book drive and meal-packing events producing 100,000+ and 150,000+ meals.</p></div>
+<h3>Awards and certifications</h3>
+<ul><li>Congressional App Challenge honoree (115th, 116th &amp; 117th Congress)</li><li>Melvin Jones Fellowship Award (2025)</li><li>New Jersey State Legislature &amp; General Assembly recognition</li><li>FTC State Championship Qualifier (2024, Team REAPR)</li><li>FLL Championship, Robot Design, Engineering Excellence &amp; Innovation awards (2019–2022, Team Orion)</li><li>Anthropic AI Fluency: Framework and Foundations (certification)</li></ul>
+<p class="resume-note">Draft built from my existing portfolio. Phone number and street address are left out on purpose.</p>
+        </div>
+      </section>
+
+      <section class="band" id="process" aria-labelledby="process-title">
+        <h2 id="process-title" class="big">My role &amp; AI</h2>
+        <div class="process-body">
+<p>This portfolio separates what I did, what AI tools did, and what is still planned, so a reader knows exactly what each project shows.</p>
+<h3>What I personally designed or decided</h3>
+<ul><li>Chose my target role (Product Designer with front-end interest) and audience (recruiters, hiring managers, employers).</li><li>Chose a multi-page layout in my Portfolio Plan, and set the requirements for this A/B comparison.</li><li>For the T-shirt store: proposed the audience and brand promise, set the requirements, and chose the preliminary design.</li><li>Published apps, robotics code, and the nonprofit website listed in Other work were done before this course.</li></ul>
+<h3>How AI tools helped</h3>
+<dl class="ai-tools"><dt>ChatGPT and Codex</dt><dd>Helped me research careers and organize my research and documentation.</dd><dt>Claude Code</dt><dd>Wrote the T-shirt store code and tests, the documentation sites, and both versions of this portfolio from my instructions and existing content.</dd></dl>
+<h3>How I reviewed AI suggestions</h3>
+<p><span class="todo"><strong>To fill in:</strong> How you reviewed AI suggestions: what you checked, changed, or rejected</span></p>
+<h3>What has been verified</h3>
+<p><strong>Checked by an AI agent:</strong></p>
+<ul><li>T-shirt store: 17 unit tests, 61 browser tests, and 47 of 47 live-site checks passed (2 Dec 2026, run by Claude Code).</li><li>This portfolio: automated browser tests for both versions (see the Build A/B documentation).</li></ul>
+<p><strong>Checked by me:</strong> <span class="todo"><strong>To fill in:</strong> Results you checked yourself, with the date</span></p>
+<h3>Complete and still planned</h3>
+<div class="status-cols"><div><p class="label-done">Complete</p><ul><li>Portfolio Plan</li><li>Portfolio Version A and Version B (this build)</li><li>T-shirt store Plan and Build A/B</li></ul></div><div><p class="label-planned">Still planned</p><ul><li>Group business website case study details (In Progress)</li><li>Classmate A/B test of this portfolio and the final layout choice</li><li>Real-phone testing and a hands-on keyboard test</li><li>Résumé details still marked To fill in</li></ul></div></div>
+        </div>
+      </section>
+
+      <section class="band links-band" id="links" aria-labelledby="links-title">
+        <h2 id="links-title" class="big">Find me &amp; my code</h2>
+        <ul class="tiles">
+          <li class="tile tile-0"><a href="https://github.com/Typical728">GitHub</a></li>
+          <li class="tile tile-1"><a href="https://www.linkedin.com/in/avyay-kaushik-819609389/">LinkedIn</a></li>
+          <li class="tile tile-2"><a href="https://avyayk.us">Personal website</a></li>
+          <li class="tile tile-3"><a href="https://github.com/Typical728/is117-career-portfolio">Portfolio repository</a></li>
+          <li class="tile tile-0"><a href="https://github.com/Typical728/is117-brand-studio-avyay">T-shirt store repository</a></li>
+          <li class="tile tile-1"><span class="todo"><strong>Group business repository:</strong> Add the group repository link</span></li>
+          <li class="tile tile-email"><a href="mailto:ak3637@njit.edu">Email ak3637@njit.edu</a></li>
+        </ul>
+      </section>
+    </main>
+    <nav class="tabbar" aria-label="Quick">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#resume">Résumé</a></li>
+        <li><a href="#process">My role</a></li>
+        <li><a href="#links">Links</a></li>
+      </ul>
+    </nav>
+    <footer class="site-footer">
+      <p>Avyay Kaushik · Portfolio Version B (Creative) · <a href="../index.html">Compare versions</a> · <a href="https://typical728.github.io/is117-career-portfolio/docs/build-ab.html">Build A/B documentation</a></p>
+    </footer>
+  </body>
+</html>

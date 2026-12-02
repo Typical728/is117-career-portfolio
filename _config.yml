@@ -17,3 +17,10 @@ defaults:
 exclude:
   - README.md
   - private/
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - tools/
+  - tests/
+  - node_modules/
+  - test-results/
