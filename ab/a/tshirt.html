@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T-Shirt Store (IS117 Brand Studio) · Avyay Kaushik · Portfolio A</title>
+    <meta name="description" content="T-Shirt Store (IS117 Brand Studio): case study." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="a.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">Avyay Kaushik</a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tshirt.html" aria-current="page">T-Shirt Store</a></li>
+            <li><a href="group.html">Group Website</a></li>
+            <li><a href="resume.html">Résumé</a></li>
+            <li><a href="process.html">My Role &amp; AI</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <article class="case">
+        <p class="breadcrumb"><a href="index.html">Home</a> / T-Shirt Store</p>
+        <h1 id="tshirt">T-Shirt Store (IS117 Brand Studio)</h1>
+        <p class="badge-status">Build A/B complete · brand decisions in progress</p>
+        <p class="lede">A demo T-shirt store built in two competing designs, a minimal store and a streetwear store, that share the same products, prices, cart, and checkout code.</p>
+
+<h2 id="tshirt-overview">Project description</h2>
+<p>An IS117 project that started from the Brand Studio starter storefront for one plain white T-shirt. I wrote a Store Plan first, then built two working versions of the store to compare with classmates.</p>
+<p>Both versions sell the same four shirts and use one shared catalog and checkout module. Shoppers can choose a shirt, size, and quantity, see a correct total, place a demo order, and find it again in order history after reloading. No payments are taken and no personal information is collected.</p>
+<h2 id="tshirt-audience">Target audience</h2>
+<p>Proposed: college students and young adults looking for affordable, comfortable, everyday T-shirts. This is a hypothesis; no shopper research has been done yet.</p>
+<h2 id="tshirt-design">Design choices</h2>
+<ul><li>Two directions compared on the same products: Version A (minimal: neutral colors, product pages, separate cart page) and Version B (streetwear: bold color and type, add to bag from the product card, slide-out bag).</li><li>Preliminary choice of Version A for simplicity, readability, and trust. The final choice waits for a classmate test.</li><li>Honest persuasion: clear prices, sizes, and totals, and no invented reviews, discounts, or product claims. Product images are labeled as illustrations.</li><li>Prices stored and added as integer cents, so totals never drift (2 × $24.99 + $28.00 = $77.98).</li><li>Specific error messages for a missing size and for zero, negative, decimal, or non-numeric quantities.</li></ul>
+<h2 id="tshirt-tech">Technologies used</h2>
+<ul class="chips"><li>HTML</li><li>CSS (grid and flexbox, no framework)</li><li>JavaScript modules</li><li>Browser localStorage</li><li>Node test runner</li><li>Playwright and axe accessibility checks</li><li>GitHub Actions and GitHub Pages</li></ul>
+<h2 id="tshirt-screens">Screenshots</h2>
+<div class="shots"><figure class="shot"><img src="../shared/img/tshirt-version-a.jpg" alt="Version A of the T-shirt store: a calm grid of four shirts on an off-white page with prices under each" width="1280" height="800" loading="lazy" /><figcaption>Version A (minimal) shop page</figcaption></figure><figure class="shot"><img src="../shared/img/tshirt-version-b.jpg" alt="Version B of the T-shirt store: black page with a huge yellow and white headline and an orange diagonal stripe" width="1280" height="800" loading="lazy" /><figcaption>Version B (streetwear) home page</figcaption></figure><figure class="shot"><img src="../shared/img/tshirt-version-b-bag.jpg" alt="Version B's slide-out bag showing 2 gray T-shirts in size M and a total of $49.98" width="1280" height="800" loading="lazy" /><figcaption>Version B slide-out bag with the cart total</figcaption></figure><figure class="shot"><img src="../shared/img/tshirt-validation.jpg" alt="Version A product page with the quantity set to -1 and the error message: Quantity can't be negative. Enter 1 or more." width="1280" height="800" loading="lazy" /><figcaption>Validation message for a negative quantity</figcaption></figure></div>
+<h2 id="tshirt-contributions">What I personally built</h2>
+<ul><li>Proposed the target shopper and the brand promise.</li><li>Set the requirements for both store versions, the demo checkout, validation rules, and testing in my assignment instructions.</li><li>Chose Version A as the preliminary design, to be confirmed by classmate testing.</li><li>Owned the GitHub repository and approved publishing each stage through pull requests #1–#3 and GitHub Pages.</li></ul>
+<p class="ai-note"><strong>AI assistance:</strong> The store code, automated tests, and documentation for the Plan and Build A/B stages were written by an AI coding agent (Claude Code) from my instructions. I am listing this so my own contribution isn't overstated.</p>
+<p><strong>How I reviewed it:</strong> <span class="todo"><strong>To fill in:</strong> Describe how you reviewed the AI-written code and what you changed</span></p>
+<h2 id="tshirt-status">Status</h2>
+<div class="status-cols"><div><p class="label-done">Complete</p><ul><li>Store Plan documentation</li><li>Version A and Version B stores, published</li><li>Demo checkout with saved order history</li><li>Automated tests (17 unit, 51 browser) and a live-site check (47 of 47 passed, 2 Dec 2026)</li></ul></div><div><p class="label-planned">Still planned</p><ul><li>Classmate A/B test and final version choice</li><li>Brand name, archetype, voice, and logo (Brand Studio decisions still marked “Not chosen yet”)</li><li>Real-phone and hands-on keyboard testing</li></ul></div></div>
+<h2 id="tshirt-links">Links</h2>
+<ul class="link-list"><li><a href="https://typical728.github.io/is117-brand-studio-avyay/ab/a/">Version A (live)</a></li><li><a href="https://typical728.github.io/is117-brand-studio-avyay/ab/b/">Version B (live)</a></li><li><a href="https://github.com/Typical728/is117-brand-studio-avyay">GitHub repository</a></li><li><a href="https://typical728.github.io/is117-brand-studio-avyay/docs/build-ab.html">Build A/B documentation</a></li><li><a href="https://typical728.github.io/is117-brand-studio-avyay/docs/plan.html">Store Plan</a></li></ul>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <p class="footer-name">Avyay Kaushik</p>
+          <p><a href="mailto:ak3637@njit.edu">ak3637@njit.edu</a></p>
+        </div>
+        <ul class="footer-links"><li><a href="https://github.com/Typical728">GitHub</a></li><li><a href="https://www.linkedin.com/in/avyay-kaushik-819609389/">LinkedIn</a></li><li><a href="https://avyayk.us">Personal website</a></li><li><a href="https://github.com/Typical728/is117-career-portfolio">Portfolio repository</a></li></ul>
+        <p class="footer-meta">Portfolio Version A (Minimal) · <a href="../index.html">Compare versions</a> · <a href="https://typical728.github.io/is117-career-portfolio/docs/build-ab.html">Build A/B documentation</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

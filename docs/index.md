@@ -32,6 +32,7 @@ The portfolio lives in the same repository as these docs:
 | Page | What it covers |
 | --- | --- |
 | [Portfolio Plan](plan.md) | Career goal, layout and design, projects, user stories, React documentary notes, accessibility and testing, AI usage, peer feedback, and links |
+| [Build A/B](build-ab.md) | Two versions of the portfolio (Minimal and Creative) with the same content, test results, classmate feedback table and the final choice |
 
 ## Current status
 
@@ -39,8 +40,9 @@ The portfolio lives in the same repository as these docs:
 | --- | --- |
 | Portfolio Plan drafted | <span class="status done">Done</span> |
 | Portfolio site | <span class="status todo">Single-page draft; multi-page version planned</span> |
+| Build A/B | <span class="status done">Two versions built</span> at [`/ab/a/`](../ab/a/) and [`/ab/b/`](../ab/b/); classmate test and final choice still to do |
 | Tests in the plan | <span class="status planned">Planned</span>. No results recorded yet except where marked completed. |
-| Peer feedback | <span class="status todo">None recorded yet</span> |
+| Peer and classmate feedback | <span class="status todo">None recorded yet</span> |
 | Published on GitHub Pages | <span class="status done">Live</span> at [typical728.github.io/is117-career-portfolio](https://typical728.github.io/is117-career-portfolio/) |
 
 ## How labels work
