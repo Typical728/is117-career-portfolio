@@ -7,6 +7,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { links, person } from "../ab/shared/content.mjs";
 
+// LIVE_BASE=https://typical728.github.io/is117-career-portfolio runs the browser checks on the live site.
+const BASE = process.env.LIVE_BASE ?? "";
+const go = (page, url) => page.goto(url.startsWith("/") ? BASE + url : url);
+
 const A_PAGES = ["index", "tshirt", "group", "resume", "process"].map((p) => `/ab/a/${p}.html`);
 const ALL_PAGES = ["/ab/", ...A_PAGES, "/ab/b/"];
 
@@ -37,7 +41,7 @@ test("both versions show the same profile links and facts", async ({ page }) => 
     const hrefs = new Set();
     let text = "";
     for (const url of urls) {
-      await page.goto(url);
+      await go(page, url);
       for (const h of await page.locator("main a[href^='http'], main a[href^='mailto']").evaluateAll((as) => as.map((a) => a.getAttribute("href")))) hrefs.add(h);
       text += await page.locator("main").innerText();
     }
@@ -59,7 +63,7 @@ for (const path of ALL_PAGES) {
   test(`page ${path}: no axe violations, images load, no sideways scroll`, async ({ page }) => {
     for (const width of [1280, 375]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
+      await go(page, path);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
       const broken = await page.locator("img").evaluateAll(async (imgs) => {
@@ -76,27 +80,28 @@ for (const path of ALL_PAGES) {
 test("internal links resolve", async ({ page, request }) => {
   const seen = new Set();
   for (const path of ALL_PAGES) {
-    await page.goto(path);
+    await go(page, path);
     const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.href));
     for (const href of hrefs) {
       const u = new URL(href);
       if (u.origin !== new URL(page.url()).origin) continue;
       const key = u.pathname;
+      if (BASE && !key.startsWith(new URL(BASE).pathname)) continue;
       if (!seen.has(key)) {
         seen.add(key);
-        expect((await request.get(key)).status(), key).toBe(200);
+        expect((await request.get(u.origin + key)).status(), key).toBe(200);
       }
       if (u.hash) {
-        if (u.pathname !== new URL(page.url()).pathname) await page.goto(href);
+        if (u.pathname !== new URL(page.url()).pathname) await go(page, href);
         expect(await page.locator(`[id="${u.hash.slice(1)}"]`).count(), href).toBe(1);
-        if (u.pathname !== new URL(path, page.url()).pathname) await page.goto(path);
+        if (u.pathname !== new URL(BASE + path, page.url()).pathname) await go(page, path);
       }
     }
   }
 });
 
 test("existing root portfolio still loads", async ({ page }) => {
-  const res = await page.goto("/");
+  const res = await go(page, "/");
   expect(res.status()).toBe(200);
   await expect(page.locator("h1").first()).toBeVisible();
 });
@@ -133,21 +138,21 @@ const versions = {
 for (const [name, v] of Object.entries(versions)) {
   test.describe(`Version ${name} tasks`, () => {
     test("find T-shirt project", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       await v.openTshirt(page);
       await expect(page.locator("#tshirt-overview")).toBeInViewport();
       await expect(page.locator("#tshirt-links ~ ul a[href='https://github.com/Typical728/is117-brand-studio-avyay']").first()).toBeAttached();
     });
 
     test("find group project, labelled In Progress", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       await v.openGroup(page);
       await expect(page.locator("#group-purpose")).toBeInViewport();
       await expect(page.getByText("In Progress").first()).toBeVisible();
     });
 
     test("identify my contributions", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       await page.getByRole("link", { name: "My contributions" }).first().click();
       await expect(page.locator("#tshirt-contributions")).toBeInViewport();
       const heading = page.locator("#tshirt-contributions");
@@ -156,20 +161,20 @@ for (const [name, v] of Object.entries(versions)) {
     });
 
     test("find résumé", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       await v.openResume(page);
       await expect(page.getByRole("heading", { name: "Education", exact: true })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Experience and leadership", exact: true })).toBeVisible();
     });
 
     test("LinkedIn and GitHub profile links", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       await expect(page.getByRole("link", { name: "LinkedIn" }).first()).toHaveAttribute("href", links.linkedin.url);
       await expect(page.getByRole("link", { name: "GitHub" }).first()).toHaveAttribute("href", links.github.url);
     });
 
     test("project repository links (group repo is a placeholder)", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       for (const url of [links.tshirtRepo.url, links.portfolioRepo.url]) {
         expect(await page.locator(`a[href="${url}"]`).count(), url).toBeGreaterThan(0);
       }
@@ -178,7 +183,7 @@ for (const [name, v] of Object.entries(versions)) {
 
     test("mobile navigation at 375px", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
-      await page.goto(v.home);
+      await go(page, v.home);
       const nav = name === "A" ? page.getByRole("navigation", { name: "Main" }) : page.getByRole("navigation", { name: "Quick" });
       await expect(nav).toBeVisible();
       if (name === "A") {
@@ -192,7 +197,7 @@ for (const [name, v] of Object.entries(versions)) {
     });
 
     test("keyboard: skip link then reach résumé with Tab and Enter", async ({ page }) => {
-      await page.goto(v.home);
+      await go(page, v.home);
       await page.keyboard.press("Tab");
       await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
       let reached = false;
